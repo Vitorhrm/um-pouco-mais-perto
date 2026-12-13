@@ -102,6 +102,10 @@ details[open] summary::after { content: "−"; }
 .choices button[aria-pressed=true] { background: var(--rose); color: #321a28; border-color: var(--rose); }
 .reply { padding: .85rem 1rem; background: #22151d; border-left: 2px solid var(--rose); border-radius: .25rem; }
 .note { min-height: 4rem; }
+.afterword { margin-top: 2rem; background: #f3a4b7; color: #321a28; border-color: transparent; }
+.afterword summary::after { color: #68364c; }
+.afterword .content { color: inherit; }
+.afterword blockquote { margin: .5rem 0 .9rem; max-width: 25ch; font: italic clamp(1.6rem, 5vw, 2.4rem)/1.22 Georgia, serif; }
 footer { border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: .85rem; padding: 1.4rem 0 2rem; }
 [hidden] { display: none !important; }
 @media (min-width: 48rem) { .hero { grid-template-columns: 1fr .9fr; } }
@@ -117,7 +121,7 @@ footer { border-top: 1px solid var(--border); text-align: center; color: var(--m
     <div>
       <h1 id="title">Um pouco<br>mais <em>perto.</em></h1>
       <p class="lede">Hoje eu queria estar aí do seu lado. Enquanto isso, te fiz um disco que cabe no bolso.</p>
-      <a class="listen-link" href="#faixas">Virar o disco <span aria-hidden="true">↓</span></a>
+      <a class="listen-link" href="#faixas">Abrir o disco <span aria-hidden="true">↓</span></a>
     </div>
     <div class="cover" aria-hidden="true">
       <div class="record"></div>
@@ -153,6 +157,13 @@ footer { border-top: 1px solid var(--border); text-align: center; color: var(--m
       <div class="content">
         <p class="note" id="note" aria-live="polite">Pra guardar um pouquinho de mim no seu dia.</p>
         <button type="button" id="draw" hidden>Tirar um bilhete</button>
+      </div>
+    </details>
+    <details class="afterword">
+      <summary><span class="label" style="color:inherit">Fim</span><span class="track-title">Antes de fechar</span></summary>
+      <div class="content">
+        <blockquote>Tem uma coisa que eu prefiro te dizer olhando pra você. Por enquanto, vai escrita mesmo. Eu te amo.</blockquote>
+        <p>Se você estiver com saudade também, pode me chamar até sem saber o que dizer. Um “oi” já serve.</p>
       </div>
     </details>
   </section>

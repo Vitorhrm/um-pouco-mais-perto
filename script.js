@@ -12,7 +12,7 @@ choices.addEventListener("click", (event) => {
 });
 
 const notes = [
-  "Hoje eu te mandaria um áudio só pra dizer que queria estar aí.",
+  "Se beijo coubesse em áudio, eu já teria lotado seu WhatsApp.",
   "Gosto quando a gente começa falando de uma coisa e, meia hora depois, nem lembra como o assunto começou.",
   "Na próxima vez que a gente se vir, guarda uns minutos a mais pro abraço.",
   "Se o dia estiver corrido, fica só o recado que eu queria te dar mesmo assim. Pensei em você."
@@ -27,19 +27,42 @@ draw.addEventListener("click", () => {
   draw.textContent = "Tirar outro bilhete";
 });
 
-const music = document.querySelector("#musica");
-const player = music.querySelector("iframe");
-document.querySelector(".sound").addEventListener("click", () => {
-  music.open = true;
-});
-music.addEventListener("toggle", () => {
-  if (music.open) {
-    player.src = player.dataset.src;
-    player.hidden = false;
-  } else {
-    player.hidden = true;
-    player.removeAttribute("src");
+const track = document.querySelector("#track");
+const playSurprise = document.querySelector("#play-surprise");
+const dedication = document.querySelector("#music-dedication");
+const musicStatus = document.querySelector("#music-status");
+
+playSurprise.hidden = false;
+playSurprise.addEventListener("click", async () => {
+  dedication.hidden = false;
+  if (!track.paused) {
+    track.pause();
+    return;
   }
+  try {
+    musicStatus.textContent = "";
+    await track.play();
+  } catch {
+    musicStatus.textContent = "Toque no player para ouvir a música.";
+    document.querySelector("#musica").scrollIntoView({ block: "nearest" });
+  }
+});
+
+track.addEventListener("playing", () => {
+  dedication.hidden = false;
+  musicStatus.textContent = "";
+  playSurprise.textContent = "Pausar a música";
+  document.body.classList.add("is-playing");
+});
+
+for (const event of ["pause", "ended"]) {
+  track.addEventListener(event, () => {
+    playSurprise.textContent = event === "ended" ? "Ouvir de novo" : "Continuar ouvindo";
+    document.body.classList.remove("is-playing");
+  });
+}
+track.addEventListener("error", () => {
+  musicStatus.textContent = "A música não carregou. Atualize a página e tente novamente.";
 });
 
 const wishes = [...document.querySelectorAll("#wishes li")];

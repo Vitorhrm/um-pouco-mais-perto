@@ -12,13 +12,17 @@
 <main>
   <header>
     <span class="from">De Vitor, pra você ♡</span>
-    <a class="sound" href="#musica"><span aria-hidden="true">♫</span> Ouvir Dandelions</a>
+    <a class="sound" href="#musica"><span aria-hidden="true">♫</span> Trilha do disco</a>
   </header>
   <section class="hero" aria-labelledby="title">
     <div>
       <h1 id="title">Um pouco<br>mais <em>perto.</em></h1>
-      <p class="lede">Eu queria estar aí pra te beijar no rosto, igual na foto. Por enquanto, guarda um pedacinho de mim nesse disco.</p>
-      <a class="listen-link" href="#carta" id="open-letter">Abrir minha carta <span aria-hidden="true">↓</span></a>
+      <p class="lede">De Ipatinga, eu queria te mandar um abraço que chegasse aí em Conselheiro Lafaiete. Enquanto não posso te dar de verdade, fiz esse disco pra você.</p>
+      <div class="hero-actions">
+        <button class="listen-link" id="play-surprise" type="button" hidden><span aria-hidden="true">♫</span> Dar play na surpresa</button>
+        <a class="letter-link" href="#carta" id="open-letter">Abrir minha carta <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="music-dedication" class="music-dedication" hidden>Se eu pudesse, dividia o fone com você agora. Por enquanto, dá play daí. Eu vou pensar em você daqui. ♡</p>
     </div>
     <div class="cover">
       <div class="record" aria-hidden="true"></div>
@@ -29,17 +33,19 @@
       </div>
     </div>
   </section>
-  <details class="music" id="musica">
-    <summary><span class="label">Trilha</span><span class="track-title">Dandelions · Ruth B.</span></summary>
-    <div class="content">
-      <iframe title="Dandelions, vídeo oficial de Ruth B. no YouTube"
-        data-src="https://www.youtube-nocookie.com/embed/y7tHZ3WeJAw"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen hidden></iframe>
-      <a href="https://www.youtube.com/watch?v=y7tHZ3WeJAw" target="_blank" rel="noopener noreferrer">Ouvir no YouTube</a>
+  <section class="music" id="musica" aria-labelledby="music-title">
+    <div class="music-intro">
+      <span class="label">A faixa que escolhi pra você</span>
+      <h2 id="music-title">Dandelions</h2>
+      <p>Ruth B.</p>
     </div>
-  </details>
+    <div class="music-player">
+      <audio id="track" controls preload="none" src="./dandelions.mp3" aria-label="Dandelions, de Ruth B.">
+        Seu navegador não oferece reprodução de áudio.
+      </audio>
+      <p id="music-status" class="music-status" aria-live="polite"></p>
+    </div>
+  </section>
   <section class="tracks" aria-labelledby="faixas">
     <h2 id="faixas">As faixas</h2>
     <details id="carta" open>
@@ -47,8 +53,8 @@
       <div class="content">
         <p>Oi, meu amor.</p>
         <p>Tem um detalhe nessa foto que eu adoro. Sua mão no meu rosto, como se eu já não estivesse pertinho o suficiente. Eu olho pra ela e penso que dava pra ficar ali mais um pouquinho. Tá bom, um pouquinho é mentira. Eu ficava até o sol sumir.</p>
-        <p>Ultimamente eu tenho me sentido meio distante de você. Sinto falta de te ouvir contar do seu dia, de rir de qualquer coisa e de ficar do seu lado sem precisar arrumar assunto.</p>
-        <p>Fiz isso porque às vezes é mais fácil começar uma conversa escrevendo. Queria te ouvir com calma, saber como você tem se sentido e contar um pouco de como eu tô também. Podemos ir devagar.</p>
+        <p>Tô em Ipatinga, você tá em Lafaiete, e às vezes o que mais me faz falta é poder falar um “vem cá” e te ter ali do meu lado. Sinto saudade até de ficar em silêncio com você, cada um fazendo uma coisa, mas pertinho.</p>
+        <p>Quero te contar mais do meu dia e ouvir mais do seu. Até aquela parte que você começa dizendo “é besteira”. Eu gosto de saber dessas coisas porque gosto de fazer parte do seu dia, mesmo daqui.</p>
         <p>Eu gosto de ser seu namorado. Gosto de poder te chamar de amor, de pensar em você quando acontece uma coisa boba que eu quero contar e de querer te dar outro beijo cinco segundos depois do primeiro. Eu ainda fico todo bobo com você. Fiz um site inteiro só porque tava com saudade de te encher de beijo.</p>
         <p>Quando eu te vir, quero te abraçar com as duas mãos, do jeito que não dá pra fazer segurando o celular. Depois eu te dou um beijo em cada bochecha. Você já sabe que dois nunca são suficientes.</p>
         <p class="sign">Com carinho, Vitor</p>
@@ -57,11 +63,11 @@
     <details>
       <summary><span class="label">Lado B</span><span class="track-title">Um tempinho pra nós</span></summary>
       <div class="content">
-        <p>Se você topar, queria separar um tempo só pra gente. Qual desses você escolheria?</p>
+        <p>Enquanto nosso abraço não chega, vamos marcar um tempinho só nosso? Eu tenho três ideias.</p>
         <div class="choices" id="choices" hidden>
-          <button type="button" aria-pressed="false" data-plan="Filme, cobertor e alguma coisa gostosa pra comer. Você escolhe o filme?">Filme e cobertor</button>
-          <button type="button" aria-pressed="false" data-plan="Um café e uma mesa onde a gente possa conversar sem olhar a hora. Que dia fica bom pra você?">Café sem pressa</button>
-          <button type="button" aria-pressed="false" data-plan="Se hoje der só pra ligar, já vou gostar de ouvir sua voz. Me chama quando estiver à vontade.">Uma ligação</button>
+          <button type="button" aria-pressed="false" data-plan="Você escolhe o filme, eu conto até três, e a gente aperta o play junto. O cobertor é por conta de cada um. A companhia é nossa.">Filme e cobertor</button>
+          <button type="button" aria-pressed="false" data-plan="Eu faço um café aqui, você faz o seu aí. A gente liga a câmera e conversa como se tivesse sentado na mesma mesa.">Café sem pressa</button>
+          <button type="button" aria-pressed="false" data-plan="Pode ser uma ligação curtinha, só pra ouvir a sua voz e te dar boa noite. Se a gente se empolgar e esquecer da hora, melhor ainda.">Uma ligação</button>
         </div>
         <p class="reply" id="reply" aria-live="polite" hidden></p>
       </div>
@@ -76,11 +82,11 @@
     <details class="wishes">
       <summary><span class="label">Pedidos</span><span class="track-title">Se eu soprasse um dente-de-leão</span></summary>
       <div class="content">
-        <p>Com essa música tocando e você do meu lado, acho que eu faria três pedidos bem simples.</p>
+        <p>Se desse pra soprar um dente-de-leão daqui e o pedido chegasse aí, eu mandava três.</p>
         <ol id="wishes" aria-live="polite">
-          <li>Mais fotos assim. Daquelas em que eu ia só posar e acabei te dando um beijo.</li>
-          <li>Mais dias comuns com você. Quero saber o que deu errado no seu dia e rir junto daquela coisa que só tem graça quando é você contando.</li>
-          <li>Que, quando a gente se sentir meio longe, um de nós diga “vem cá”. Hoje fui eu. Vem cá, meu amor.</li>
+          <li>Que o próximo abraço demore tanto que a gente até esqueça de tirar foto.</li>
+          <li>Que a gente ainda arrume espaço pros nossos dias comuns. Pro áudio no meio da tarde, pro boa noite e praquela risada que começa do nada.</li>
+          <li>Que a próxima vez que eu disser “tô com saudade” seja baixinho, no seu ouvido, quando eu já tiver te abraçando.</li>
         </ol>
         <button type="button" id="wish" hidden>Descobrir o primeiro pedido</button>
       </div>
@@ -88,8 +94,8 @@
     <details class="afterword">
       <summary><span class="label">Fim</span><span class="track-title">Antes de fechar</span></summary>
       <div class="content">
-        <blockquote>Tem uma coisa que eu prefiro te dizer olhando pra você. Por enquanto, vai escrita mesmo. Eu te amo.</blockquote>
-        <p>Se você estiver com saudade também, pode me chamar até sem saber o que dizer. Um “oi” já serve.</p>
+        <blockquote>Quando a gente se encontrar, vou ter um monte de coisa pra te dizer. Mas acho que, na hora, vou só sorrir e te puxar pra perto. Eu te amo, meu amor.</blockquote>
+        <p>Se bater saudade aí hoje, me manda um “oi”. Eu vou ficar feliz de ver seu nome acender na tela.</p>
       </div>
     </details>
   </section>

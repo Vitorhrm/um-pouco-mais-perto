@@ -18,9 +18,31 @@ const track = document.querySelector("#track");
 const playSurprise = document.querySelector("#play-surprise");
 const dedication = document.querySelector("#music-dedication");
 const musicStatus = document.querySelector("#music-status");
+const discPlayer = document.querySelector("#disc-player");
+const discPlay = document.querySelector("#disc-play");
+const position = document.querySelector("#disc-position");
+const elapsed = document.querySelector("#disc-elapsed");
+const total = document.querySelector("#disc-total");
 
-playSurprise.hidden = false;
-playSurprise.addEventListener("click", async () => {
+function timeLabel(seconds) {
+  const wholeSeconds = Math.floor(seconds);
+  return Math.floor(wholeSeconds / 60) + ":" + String(wholeSeconds % 60).padStart(2, "0");
+}
+
+function updatePosition() {
+  const hasDuration = Number.isFinite(track.duration) && track.duration > 0;
+  elapsed.textContent = timeLabel(track.currentTime);
+  total.textContent = hasDuration ? timeLabel(track.duration) : "–:––";
+  position.disabled = !hasDuration;
+  if (hasDuration) {
+    position.max = track.duration;
+    position.value = track.currentTime;
+    position.style.setProperty("--played", (track.currentTime / track.duration * 100) + "%");
+    position.setAttribute("aria-valuetext", elapsed.textContent + " de " + total.textContent);
+  }
+}
+
+async function toggleMusic() {
   dedication.hidden = false;
   if (!track.paused) {
     track.pause();
@@ -30,21 +52,38 @@ playSurprise.addEventListener("click", async () => {
     musicStatus.textContent = "";
     await track.play();
   } catch {
-    musicStatus.textContent = "Toque no player para ouvir a música.";
-    document.querySelector("#musica").scrollIntoView({ block: "nearest" });
+    musicStatus.textContent = "A música não começou. Tente tocar novamente.";
   }
+}
+
+playSurprise.hidden = false;
+discPlayer.hidden = false;
+track.hidden = true;
+playSurprise.addEventListener("click", toggleMusic);
+discPlay.addEventListener("click", toggleMusic);
+
+position.addEventListener("input", () => {
+  track.currentTime = Number(position.value);
+  updatePosition();
 });
+for (const event of ["loadedmetadata", "durationchange", "timeupdate", "seeked"]) {
+  track.addEventListener(event, updatePosition);
+}
 
 track.addEventListener("playing", () => {
   dedication.hidden = false;
   musicStatus.textContent = "";
   playSurprise.textContent = "Pausar a música";
+  discPlay.firstElementChild.textContent = "Ⅱ";
+  discPlay.setAttribute("aria-label", "Pausar Dandelions");
   document.body.classList.add("is-playing");
 });
 
 for (const event of ["pause", "ended"]) {
   track.addEventListener(event, () => {
     playSurprise.textContent = event === "ended" ? "Ouvir de novo" : "Continuar ouvindo";
+    discPlay.firstElementChild.textContent = "▶";
+    discPlay.setAttribute("aria-label", "Tocar Dandelions");
     document.body.classList.remove("is-playing");
   });
 }

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#21151b">
 <title>Um pouco mais perto · De Vitor, pra você</title>
-<link rel="stylesheet" href="./styles.css?v=disco3">
+<link rel="stylesheet" href="./styles.css?v=disco4">
 </head>
 <body>
 <main>
@@ -43,6 +43,14 @@
       <audio id="track" controls preload="none" src="./dandelions.mp3?v=disco2" aria-label="Dandelions, de Ruth B.">
         Seu navegador não oferece reprodução de áudio.
       </audio>
+      <div class="disc-player" id="disc-player" hidden>
+        <button class="disc-play" id="disc-play" type="button" aria-label="Tocar Dandelions"><span aria-hidden="true">▶</span></button>
+        <div class="disc-progress">
+          <label class="visually-hidden" for="disc-position">Posição da música</label>
+          <input id="disc-position" type="range" min="0" max="1" step="0.1" value="0" disabled>
+          <div class="disc-time" aria-hidden="true"><span id="disc-elapsed">0:00</span><span id="disc-total">–:––</span></div>
+        </div>
+      </div>
       <p id="music-status" class="music-status" aria-live="polite"></p>
     </div>
   </section>
@@ -95,6 +103,6 @@
     </figure>
   </dialog>
 </main>
-<script src="./script.js?v=disco3" defer></script>
+<script src="./script.js?v=disco4" defer></script>
 </body>
 </html>

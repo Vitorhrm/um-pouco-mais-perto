@@ -156,9 +156,6 @@ details[open] summary::after { content: "−"; }
 .content { max-width: 43rem; padding: .4rem clamp(1rem, 5vw, 2.5rem) 1.6rem; color: var(--muted); }
 .content p { margin: .7rem 0 1rem; }
 .content .sign { color: var(--rose); font: italic 1.2rem Georgia, serif; }
-.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-.choices button[aria-pressed=true] { background: var(--rose); color: #321a28; border-color: var(--rose); }
-.reply { padding: .85rem 1rem; background: #22151d; border-left: 2px solid var(--rose); border-radius: .25rem; }
 .note { min-height: 4rem; }
 .afterword { margin-top: 2rem; background: #f3a4b7; color: #321a28; border-color: transparent; }
 .afterword .label { color: inherit; }

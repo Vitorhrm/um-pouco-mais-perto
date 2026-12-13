@@ -1,16 +1,3 @@
-const choices = document.querySelector("#choices");
-const reply = document.querySelector("#reply");
-choices.hidden = false;
-choices.addEventListener("click", (event) => {
-  const choice = event.target.closest("button");
-  if (!choice) return;
-  for (const button of choices.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button === choice));
-  }
-  reply.hidden = false;
-  reply.textContent = choice.dataset.plan;
-});
-
 const notes = [
   "Se beijo coubesse em áudio, eu já teria lotado seu WhatsApp.",
   "Gosto quando a gente começa falando de uma coisa e, meia hora depois, nem lembra como o assunto começou.",

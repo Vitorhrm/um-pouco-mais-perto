@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8eee5">
+<title>Um pouco mais perto</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8eee5;
+  --plum: #421d2d;
+  --berry: #823754;
+  --line: #bd8291;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--plum);
+  background: var(--paper);
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+main { max-width: 70rem; margin: auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
+.hero {
+  min-height: min(48rem, 100svh);
+  padding: clamp(3rem, 9vh, 6rem) 0;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--berry);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+h1, h2, .signature, .note { font: normal 1.1em Georgia, serif; }
+h1 { font-size: clamp(3.15rem, 10vw, 6.25rem); line-height: .97; letter-spacing: -.065em; margin: 0; }
+h1 em { color: var(--berry); }
+h2 { font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.02; letter-spacing: -.045em; margin: 0 0 1.25rem; }
+.intro { max-width: 33ch; margin: 1.2rem 0 0; }
+.envelope {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  aspect-ratio: 1.58;
+  justify-self: center;
+  margin: 1rem;
+  background: #dba1a9;
+  border-radius: .6rem;
+  box-shadow: 0 1.3rem 3rem #74304833;
+  transform: rotate(-7deg);
+}
+.envelope::before, .envelope::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.envelope::before { background: #edbdba; clip-path: polygon(0 100%, 50% 32%, 100% 100%); }
+.envelope::after { background: linear-gradient(150deg, #f6d6ca, #dfaaa9); clip-path: polygon(0 0, 100% 0, 50% 62%); }
+.seal {
+  z-index: 1;
+  margin-top: 11%;
+  display: grid;
+  place-items: center;
+  width: 3.45rem;
+  aspect-ratio: 1;
+  border: 3px double #f0abbb;
+  border-radius: 50%;
+  color: #ffe8e9;
+  background: #8f3553;
+  box-shadow: 0 .2rem .7rem #68243855;
+  font-size: 1.4rem;
+}
+.spark { position: absolute; color: var(--berry); font-size: 1.5rem; }
+.spark:first-of-type { inset: -2.25rem .25rem auto auto; }
+.spark:last-of-type { inset: auto auto -2.25rem 0; }
+details { grid-column: 1 / -1; }
+summary, button {
+  width: fit-content;
+  padding: .85rem 1.4rem;
+  border: 0;
+  border-radius: 3rem;
+  color: #fff8f1;
+  background: var(--berry);
+  font: 650 .92rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+  min-height: 46px;
+}
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "  +"; padding-left: .6rem; }
+details[open] summary::after { content: "  −"; }
+summary:hover, button:hover { background: var(--plum); }
+:focus-visible { outline: 3px solid #b65376; outline-offset: 5px; }
+.letter {
+  max-width: 43rem;
+  margin: 1.6rem auto 0;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  background: #fffaf4;
+  border: 1px solid #e7c8c3;
+  border-radius: .4rem;
+  box-shadow: 0 .8rem 2rem #74304810;
+}
+.letter p { max-width: 54ch; }
+.signature { color: var(--berry); font-size: 1.45rem; font-style: italic; }
+.pocket {
+  margin-bottom: 2rem;
+  padding: clamp(1.6rem, 6vw, 4rem);
+  border-radius: .9rem;
+  text-align: center;
+  background: #f0d9da;
+}
+.note { min-height: 5rem; max-width: 30ch; margin: 1rem auto; font-size: clamp(1.3rem, 5vw, 1.9rem); line-height: 1.3; }
+footer { text-align: center; padding: .75rem 0 2rem; color: var(--berry); font-size: .83rem; }
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: 1fr .85fr; min-height: auto; padding-block: 6.5rem 4rem; column-gap: 3rem; }
+}
+@media (max-width: 47.99rem) {
+  .envelope { width: min(87%, 20rem); margin: 1.5rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .envelope { animation: arrive .8s ease-out both; }
+  details[open] .letter { animation: unfold .35s ease-out both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(14px) rotate(-10deg); } }
+  @keyframes unfold { from { opacity: 0; transform: translateY(8px); } }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <header>
+      <p class="eyebrow">Uma carta pra você</p>
+      <h1 id="title">Um pouco<br>mais <em>perto.</em></h1>
+      <p class="intro">Hoje eu queria te dar um abraço. Enquanto ele não chega, fiz esse cantinho pra você.</p>
+    </header>
+    <div class="envelope" aria-hidden="true">
+      <span class="spark">✧</span><div class="seal">♥</div><span class="spark">✧</span>
+    </div>
+    <details>
+      <summary>Abrir a carta</summary>
+      <article class="letter">
+        <h2>Oi, meu amor.</h2>
+        <p>Tenho sentido falta de estar mais perto de você. Às vezes eu demoro a pôr isso em palavras, mas queria que você soubesse que eu sinto saudade até das coisas mais simples. De te ouvir contar como foi seu dia, de ficar do seu lado, de rir junto sem precisar de um grande motivo.</p>
+        <p>Quero separar mais tempo pra nós. Que tal escolhermos uma noite pra conversar com calma, sem pressa de olhar o relógio? Quero te ouvir e te contar como eu tenho me sentido também.</p>
+        <p>Até lá, fica esse abraço em forma de carta. E, quando eu te vir, eu te dou o de verdade.</p>
+        <p class="signature">Com carinho, Vitor ♥</p>
+      </article>
+    </details>
+  </section>
+  <section class="pocket" aria-labelledby="pocket-title">
+    <h2 id="pocket-title">Bilhetes de bolso</h2>
+    <p class="note" id="note" aria-live="polite">Pra quando bater saudade.</p>
+    <button type="button" id="draw" hidden>Tirar um bilhete</button>
+    <noscript><p>Uma das minhas partes favoritas do dia é quando a gente consegue conversar sem pressa.</p></noscript>
+  </section>
+  <footer>Feito com carinho, pra você.</footer>
+</main>
+<script>
+const notes = [
+  "Se eu pudesse escolher o que fazer agora, a gente estaria no sofá, decidindo o que assistir pela metade do tempo do filme.",
+  "Quero saber até aquela parte do seu dia que você acha que nem vale contar.",
+  "Quando eu te vir, me lembra de te dar aquele abraço que dura mais um pouquinho.",
+  "Meu plano favorito pro próximo encontro é ter tempo de sobra pra ficar com você."
+];
+
+const draw = document.querySelector("#draw");
+const note = document.querySelector("#note");
+let index = 0;
+
+draw.hidden = false;
+draw.addEventListener("click", () => {
+  note.textContent = notes[index];
+  index = (index + 1) % notes.length;
+  draw.textContent = "Tirar outro bilhete";
+});
+
+const letter = document.querySelector("details");
+letter.addEventListener("toggle", () => {
+  if (letter.open) {
+    letter.querySelector(".letter").scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    });
+  }
+});
+</script>
+</body>
+</html>
